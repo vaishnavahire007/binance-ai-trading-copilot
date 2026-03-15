@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance AI Trading Copilot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Trading Copilot</h1>
+            <p>Analyze your leverage risk before opening trades</p>
+        </header>
+
+        <!-- Use Card wrapper for form -->
+        <div class="card">
+            <form method="POST" action="/" class="trade-form">
+                <div class="form-group">
+                    <label for="asset">Asset Pair</label>
+                    <select id="asset" name="asset" required>
+                        <option value="BTC/USDT">BTC/USDT</option>
+                        <option value="ETH/USDT">ETH/USDT</option>
+                        <option value="BNB/USDT">BNB/USDT</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="entry_price">Entry Price (USDT)</label>
+                    <input type="number" id="entry_price" name="entry_price" step="0.01" min="0" required
+                        placeholder="e.g. 65000">
+                </div>
+
+                <div class="form-group">
+                    <label for="leverage">Leverage (x)</label>
+                    <input type="number" id="leverage" name="leverage" min="1" max="125" required placeholder="e.g. 10">
+                </div>
+
+                <div class="form-group">
+                    <label for="position_size">Position Size (USDT)</label>
+                    <input type="number" id="position_size" name="position_size" step="0.01" min="0" required
+                        placeholder="e.g. 1000">
+                </div>
+
+                <button type="submit" class="btn-primary">Analyze Trade</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Analysis Dashboard</h1>
+            <p>{{ asset }} Trade Evaluation</p>
+        </header>
+
+        <!-- Dashboard Wrapper -->
+        <div class="card">
+
+            <!-- Context Grid -->
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="label">Entry</span>
+                    <span class="value">${{ entry_price }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Leverage</span>
+                    <span class="value">{{ leverage }}x</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Size</span>
+                    <span class="value">${{ position_size }}</span>
+                </div>
+            </div>
+
+            <!-- Set up dynamic indicator classes for Jinja -->
+            {% set risk_indicator = 'text-safe' %}
+            {% if risk_level == 'High Risk' or risk_level == 'Extreme Risk' %}
+            {% set risk_indicator = 'text-danger' %}
+            {% elif risk_level == 'Moderate Risk' %}
+            {% set risk_indicator = 'text-caution' %}
+            {% endif %}
+
+            {% set trend_indicator = 'text-caution' %}
+            {% if market_trend == 'Bullish' %}
+            {% set trend_indicator = 'text-safe' %}
+            {% elif market_trend == 'Bearish' %}
+            {% set trend_indicator = 'text-danger' %}
+            {% endif %}
+
+            {% set decision_box = 'box-caution' %}
+            {% if ai_decision == 'Safe Long' %}
+            {% set decision_box = 'box-safe' %}
+            {% elif ai_decision == 'Avoid Trade' or decision_class == 'danger' %}
+            {% set decision_box = 'box-danger' %}
+            {% endif %}
+
+            <!-- Cards Grid: Risk and Trend -->
+            <div class="dashboard-grid">
+                <div class="info-card">
+                    <h3>Risk Level</h3>
+                    <div class="primary-value {{ risk_indicator }}">{{ risk_level }}</div>
+                </div>
+                <div class="info-card">
+                    <h3>Market Trend</h3>
+                    <div class="primary-value {{ trend_indicator }}">{{ market_trend }}</div>
+                </div>
+            </div>
+
+            <!-- Sentiment Bar -->
+            <div class="sentiment-container">
+                <div class="sentiment-labels">
+                    <span class="text-safe">Bullish {{ bullish_pct }}%</span>
+                    <span class="text-danger">Bearish {{ bearish_pct }}%</span>
+                </div>
+                <div class="sentiment-bar">
+                    <div class="bullish-fill" style="width: {{ bullish_pct }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Big Final Output -->
+            <div class="decision-card">
+                <h2>AI Trading Advice</h2>
+                <div class="value {{ decision_box }}">
+                    {{ ai_decision }}
+                </div>
+
+                <div class="meta-box">
+                    <span><strong>Confidence:</strong> {{ confidence_level }}</span>
+                    <span><strong>Analysis:</strong> {{ advice }} {{ warning }}</span>
+                </div>
+            </div>
+
+            <a href="/" class="btn-secondary">Analyze Another Trade</a>
+        </div>
+    </div>
+</body>
+
+</html>
